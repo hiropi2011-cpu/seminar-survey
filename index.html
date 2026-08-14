@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>事前アンケート｜8/20 AI活用セミナー（ソリューションアライブ株式会社様）</title>
+<style>
+  :root{
+    --pink:#E72FC2;
+    --pink-soft:#FDF2FB;
+    --ink:#1B1B22;
+    --ink-2:#4A4A57;
+    --ink-3:#83838F;
+    --line:#E6E6EC;
+    --bg:#F7F7FA;
+    --card:#FFFFFF;
+    --ok:#12A150;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px 64px;}
+
+  /* ---- header ---- */
+  header{
+    background:linear-gradient(135deg,#E72FC2 0%,#B41FA8 100%);
+    color:#fff;padding:28px 0 24px;margin-bottom:20px;
+  }
+  header .wrap{padding-bottom:0;}
+  .eyebrow{font-size:12px;letter-spacing:.14em;opacity:.85;margin:0 0 8px;}
+  h1{font-size:22px;line-height:1.45;margin:0 0 12px;font-weight:800;letter-spacing:.01em;}
+  .meta{font-size:14px;opacity:.95;margin:0;}
+  .badge{
+    display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin-top:12px;
+  }
+
+  /* ---- intro ---- */
+  .intro{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 18px 14px;margin-bottom:20px;
+  }
+  .intro p{margin:0 0 10px;font-size:15px;color:var(--ink-2);}
+  .intro p:last-child{margin-bottom:0;}
+  .intro strong{color:var(--ink);font-weight:700;}
+  .hl{background:linear-gradient(transparent 62%,#FBD9F4 62%);font-weight:700;color:var(--ink);}
+
+  /* ---- question card ---- */
+  .q{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 18px;margin-bottom:16px;
+  }
+  .q-no{
+    display:inline-block;background:var(--pink);color:#fff;font-size:12px;font-weight:800;
+    border-radius:6px;padding:2px 9px;margin-bottom:10px;letter-spacing:.06em;
+  }
+  .q-title{font-size:17px;font-weight:800;margin:0 0 4px;line-height:1.5;}
+  .q-note{font-size:13px;color:var(--ink-3);margin:0 0 14px;}
+
+  /* ---- options ---- */
+  .opts{display:flex;flex-direction:column;gap:8px;}
+  .opts.cols2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  @media (max-width:420px){ .opts.cols2{grid-template-columns:1fr;} }
+
+  label.opt{
+    display:flex;align-items:flex-start;gap:10px;
+    border:1.5px solid var(--line);border-radius:11px;
+    padding:12px 13px;cursor:pointer;background:#fff;
+    font-size:15px;transition:border-color .12s,background .12s;
+  }
+  label.opt:active{background:var(--pink-soft);}
+  label.opt input{
+    appearance:none;-webkit-appearance:none;
+    width:21px;height:21px;flex:0 0 21px;margin:2px 0 0;
+    border:2px solid #C9C9D2;background:#fff;position:relative;
+  }
+  label.opt input[type=checkbox]{border-radius:6px;}
+  label.opt input[type=radio]{border-radius:50%;}
+  label.opt input:checked{border-color:var(--pink);background:var(--pink);}
+  label.opt input:checked::after{
+    content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
+    border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(43deg);
+  }
+  label.opt input[type=radio]:checked::after{
+    left:5px;top:5px;width:7px;height:7px;border:0;border-radius:50%;background:#fff;transform:none;
+  }
+  label.opt:has(input:checked){border-color:var(--pink);background:var(--pink-soft);}
+  .opt-cat{font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:.08em;margin:14px 0 6px;}
+  .opt-cat:first-of-type{margin-top:0;}
+
+  /* ---- text input ---- */
+  input[type=text],select{
+    width:100%;border:1.5px solid var(--line);border-radius:10px;
+    padding:12px 13px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink);
+  }
+  input[type=text]:focus,select:focus{outline:none;border-color:var(--pink);}
+  select{
+    appearance:none;-webkit-appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--pink) 50%),linear-gradient(135deg,var(--pink) 50%,transparent 50%);
+    background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;
+    background-size:6px 6px,6px 6px;background-repeat:no-repeat;
+    padding-right:40px;font-weight:600;
+  }
+  .sub-label{font-size:13px;color:var(--ink-3);margin:14px 0 6px;}
+
+  /* ---- submit ---- */
+  .submit-area{margin-top:22px;}
+  button{
+    width:100%;background:var(--pink);color:#fff;border:0;border-radius:12px;
+    padding:17px;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;
+    letter-spacing:.02em;
+  }
+  button:disabled{opacity:.55;cursor:default;}
+  .err{color:#D6203C;font-size:14px;margin-top:10px;display:none;}
+
+  /* ---- thanks ---- */
+  #thanks{display:none;}
+  .thanks-card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:28px 20px;text-align:center;margin-bottom:16px;
+  }
+  .check{
+    width:56px;height:56px;border-radius:50%;background:var(--ok);
+    margin:0 auto 16px;position:relative;
+  }
+  .check::after{
+    content:"";position:absolute;left:20px;top:14px;width:12px;height:24px;
+    border:solid #fff;border-width:0 3.5px 3.5px 0;transform:rotate(43deg);
+  }
+  .thanks-card h2{font-size:20px;margin:0 0 10px;font-weight:800;}
+  .thanks-card p{font-size:15px;color:var(--ink-2);margin:0 0 8px;}
+  .reply{
+    background:var(--pink-soft);border:1px solid #F5C8EC;border-radius:12px;
+    padding:16px;text-align:left;margin-top:18px;
+  }
+  .reply h3{font-size:13px;color:var(--pink);margin:0 0 8px;font-weight:800;letter-spacing:.06em;}
+  .reply p{font-size:15px;color:var(--ink);margin:0;font-weight:600;line-height:1.7;}
+
+  /* ---- footer ---- */
+  footer{text-align:center;font-size:12px;color:var(--ink-3);padding:8px 0 0;line-height:1.9;}
+  footer .made{color:var(--pink);font-weight:700;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">SOLUTION ALIVE × AI CONSULTING</p>
+    <h1>8月20日（木）AI活用セミナー<br>事前アンケート</h1>
+    <p class="meta">ソリューションアライブ株式会社の皆様へ</p>
+    <span class="badge">⏱ 全4問・1分・チェックを付けるだけ</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div id="form-area">
+
+    <div class="intro">
+      <p>8月20日（木）16時からのセミナーで、<strong>皆様がお答えくださった「めんどうな作業」を、その場で実際にAIに片づけさせます。</strong></p>
+      <p><span class="hl">当日の中身は、この回答で決まります。</span>お休み中に恐れ入りますが、チェックを付けるだけですので、ご協力をお願いいたします。</p>
+      <p style="font-size:13px;color:var(--ink-3);">※ お名前の記入は任意です。回答内容が人事評価等に使われることは一切ありません。</p>
+    </div>
+
+    <!-- 送信先：Formspree（2026-08-13 CEO取得） -->
+    <form id="survey" action="https://formspree.io/f/xdendzne" method="POST">
+
+      <!-- Q1 -->
+      <div class="q">
+        <span class="q-no">Q1</span>
+        <p class="q-title">所属を教えてください</p>
+        <div class="opts cols2">
+          <label class="opt"><input type="radio" name="location" value="本社（東京）" required><span>本社（東京）</span></label>
+          <label class="opt"><input type="radio" name="location" value="福岡"><span>福岡</span></label>
+          <label class="opt"><input type="radio" name="location" value="群馬"><span>群馬</span></label>
+          <label class="opt"><input type="radio" name="location" value="その他"><span>その他</span></label>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q">
+        <span class="q-no">Q2</span>
+        <p class="q-title">「正直めんどくさい」と思う作業に、チェックを付けてください</p>
+        <p class="q-note">いくつでも結構です。当てはまるものすべてに。</p>
+
+        <p class="opt-cat">■ 書く・つくる</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="tasks" value="作業報告書・保守報告書を書く"><span>作業報告書・保守報告書を書く</span></label>
+          <label class="opt"><input type="checkbox" name="tasks" value="見積書をつくる"><span>見積書をつくる</span></label>
+          <label class="opt"><input type="checkbox" name="tasks" value="提案書・お客様向け資料をつくる"><span>提案書・お客様向け資料をつくる</span></label>
+          <label class="opt"><input type="checkbox" name="tasks" value="手順書・マニュアルの作成と更新"><span>手順書・マニュアルの作成と更新</span></label>
+          <label class="opt"><input type="checkbox" name="tasks" value="議事録をつくる"><span>議事録をつくる</span></label>
+        </div>
+
+        <p class="opt-cat">■ 探す・思い出す</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="tasks" value="施設ごとの設定情報や仕様を探す"><span>施設ごとの設定情報や仕様を探す</span></label>
+          <label class="opt"><input type="checkbox" name="tasks" value="過去のやり取り・経緯を探す"><span>過去のやり取り・経緯を探す</span></label>
+          <label class="opt"><input type="checkbox" name="tasks" value="同じ説明を何度もする（社内・お客様）"><span>同じ説明を何度もする（社内・お客様）</span></label>
+        </div>
+
+        <p class="opt-cat">■ 対応する</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="tasks" value="お客様からの問い合わせ・障害連絡への返信"><span>お客様からの問い合わせ・障害連絡への返信</span></label>
+          <label class="opt"><input type="checkbox" name="tasks" value="工事・訪問の日程調整"><span>工事・訪問の日程調整</span></label>
+          <label class="opt"><input type="checkbox" name="tasks" value="社内の申請・経費まわりの事務"><span>社内の申請・経費まわりの事務</span></label>
+        </div>
+
+        <p class="opt-cat">■ 技術・開発</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="tasks" value="人が書いたコードを読む・仕様を追う"><span>人が書いたコードを読む・仕様を追う</span></label>
+          <label class="opt"><input type="checkbox" name="tasks" value="障害の原因調査・ログの確認"><span>障害の原因調査・ログの確認</span></label>
+          <label class="opt"><input type="checkbox" name="tasks" value="検証・テスト・動作確認"><span>検証・テスト・動作確認</span></label>
+          <label class="opt"><input type="checkbox" name="tasks" value="Excelでの集計・台帳の更新"><span>Excelでの集計・台帳の更新</span></label>
+        </div>
+
+        <p class="sub-label">上記にないものがあれば、こちらへ（任意）</p>
+        <input type="text" name="other_task" placeholder="例：多言語対応の翻訳" autocomplete="off">
+      </div>
+
+      <!-- Q3 -->
+      <div class="q">
+        <span class="q-no">Q3</span>
+        <p class="q-title">その中で「これが一番なくなってほしい」を1つだけ</p>
+        <p class="q-note">当日、これを実際にAIに片づけさせます。Q2で選んだものから選べます。</p>
+        <select name="top_task" id="top-pick" required>
+          <option value="">▼ 選んでください</option>
+        </select>
+      </div>
+
+      <!-- Q4 -->
+      <div class="q">
+        <span class="q-no">Q4</span>
+        <p class="q-title">AIツール（ChatGPT等）を使ったことがありますか？</p>
+        <p class="q-note">当日の話す内容を調整するためだけに伺います。</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="ai_experience" value="ほぼ毎日使う" required><span>ほぼ毎日使う</span></label>
+          <label class="opt"><input type="radio" name="ai_experience" value="ときどき使う"><span>ときどき使う</span></label>
+          <label class="opt"><input type="radio" name="ai_experience" value="ほとんど使わない"><span>ほとんど使わない</span></label>
+          <label class="opt"><input type="radio" name="ai_experience" value="使ったことがない"><span>使ったことがない</span></label>
+        </div>
+
+        <p class="sub-label">Q3の作業に、週にどのくらい時間を使っていますか？（任意）</p>
+        <div class="opts cols2">
+          <label class="opt"><input type="radio" name="hours" value="1時間未満"><span>1時間未満</span></label>
+          <label class="opt"><input type="radio" name="hours" value="1〜3時間"><span>1〜3時間</span></label>
+          <label class="opt"><input type="radio" name="hours" value="3〜5時間"><span>3〜5時間</span></label>
+          <label class="opt"><input type="radio" name="hours" value="5〜10時間"><span>5〜10時間</span></label>
+          <label class="opt"><input type="radio" name="hours" value="10時間以上"><span>10時間以上</span></label>
+        </div>
+
+        <p class="sub-label">お名前（任意・空欄で構いません）</p>
+        <input type="text" name="name" placeholder="任意" autocomplete="off">
+      </div>
+
+      <!-- honeypot -->
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+      <!-- ⚠️ Formspreeは日本語のname属性を受け付けない（400エラー）ためASCII名を使用。値は日本語でOK -->
+      <input type="hidden" name="_subject" value="【SA事前アンケート】回答が届きました">
+
+      <div class="submit-area">
+        <button type="submit" id="btn">回答を送信する</button>
+        <p class="err" id="err">送信できませんでした。お手数ですが、もう一度お試しください。</p>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- thanks -->
+  <div id="thanks">
+    <div class="thanks-card">
+      <div class="check"></div>
+      <h2>ありがとうございました</h2>
+      <p>いただいた内容は、<strong>8月20日（木）のセミナーでそのまま使わせていただきます。</strong></p>
+      <p style="font-size:14px;color:var(--ink-3);">当日は 16:00 開始です。お持ちいただくものはありません。</p>
+
+      <div class="reply">
+        <h3>当日、これをお見せします</h3>
+        <p id="reply-msg">ご回答いただいた作業を、実際にAIに片づけさせるところをご覧いただきます。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>
+      ソリューションアライブ株式会社様 専用ページ<br>
+      作成：AIコンサルティング株式会社<br>
+      <span class="made">※ このページは、AIエージェントが作成しました</span>
+    </p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('survey');
+  var btn  = document.getElementById('btn');
+  var err  = document.getElementById('err');
+
+  // --- Q3のプルダウンを、Q2でチェックした項目から自動で作る（文字を打たせない） ---
+  var boxes  = form.querySelectorAll('input[name="tasks"]');
+  var other  = form.querySelector('[name="other_task"]');
+  var pick   = document.getElementById('top-pick');
+
+  function rebuildPick(){
+    var keep = pick.value;
+    var vals = [];
+    for(var i=0;i<boxes.length;i++){ if(boxes[i].checked) vals.push(boxes[i].value); }
+    if(other && other.value.trim()) vals.push(other.value.trim());
+    // 何も選んでいない場合は、全項目から選べるようにする
+    if(vals.length === 0){ for(var j=0;j<boxes.length;j++){ vals.push(boxes[j].value); } }
+
+    pick.innerHTML = '';
+    var head = document.createElement('option');
+    head.value = ''; head.textContent = '▼ 選んでください';
+    pick.appendChild(head);
+    for(var k=0;k<vals.length;k++){
+      var o = document.createElement('option');
+      o.value = vals[k]; o.textContent = vals[k];
+      pick.appendChild(o);
+    }
+    if(vals.indexOf(keep) !== -1) pick.value = keep;
+  }
+
+  for(var b=0;b<boxes.length;b++){ boxes[b].addEventListener('change', rebuildPick); }
+  if(other) other.addEventListener('input', rebuildPick);
+  rebuildPick();
+
+  // 回答内容に応じて、サンクス画面の一言を出し分ける（ローカル判定のみ・通信なし）
+  var REPLIES = [
+    { key:'報告書',   msg:'報告書は、AIがいちばん得意な仕事のひとつです。「話しただけで報告書ができる」ところを当日お見せします。' },
+    { key:'見積',     msg:'見積は、過去の実績をAIに覚えさせると初稿が数十秒で出ます。当日その手順をお見せします。' },
+    { key:'提案',     msg:'提案書は、中身を口で言うだけで形になります。当日、実際に1本つくります。' },
+    { key:'手順書',   msg:'手順書とマニュアルこそAIの本領です。「その人しか知らない」を会社に残す方法をお見せします。' },
+    { key:'マニュアル', msg:'手順書とマニュアルこそAIの本領です。「その人しか知らない」を会社に残す方法をお見せします。' },
+    { key:'議事録',   msg:'議事録は、録音から自動で作れます。当日、実物をお見せします。' },
+    { key:'探す',     msg:'「どこに何があるか探す」時間は、AIに覚えさせるとほぼ消えます。当日その場でお見せします。' },
+    { key:'問い合わせ', msg:'問い合わせ対応は、下書きが一瞬で出ます。気を使う文面ほど効果が大きいところをお見せします。' },
+    { key:'障害',     msg:'障害連絡やログの調査は、AIが最も強い領域のひとつです。当日、実際に原因を当てさせます。' },
+    { key:'コード',   msg:'人が書いたコードを読ませて仕様書を書かせる——技術の方にいちばん響くところを当日やります。' },
+    { key:'ログ',     msg:'ログの読み解きはAIの得意分野です。当日、実際に投げて原因を当てさせます。' },
+    { key:'テスト',   msg:'検証・テストの手間を減らす使い方を、当日お見せします。' },
+    { key:'Excel',    msg:'Excelの集計・台帳の更新は、指示するだけで終わります。当日お見せします。' },
+    { key:'調整',     msg:'日程調整のような細かい往復も、下書きをAIに任せられます。当日ふれます。' },
+    { key:'説明',     msg:'「同じ説明を何度もする」——これはAIに一度覚えさせれば終わります。当日その場でやります。' }
+  ];
+
+  function pickReply(text){
+    if(!text) return null;
+    for(var i=0;i<REPLIES.length;i++){
+      if(text.indexOf(REPLIES[i].key) !== -1) return REPLIES[i].msg;
+    }
+    return null;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    err.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = '送信しています…';
+
+    var top = (form.querySelector('[name="top_task"]').value || '').trim();
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function(res){
+      if(!res.ok) throw new Error('failed');
+      var msg = pickReply(top);
+      if(msg){ document.getElementById('reply-msg').textContent = msg; }
+      document.getElementById('form-area').style.display = 'none';
+      document.getElementById('thanks').style.display = 'block';
+      window.scrollTo(0,0);
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = '回答を送信する';
+      err.style.display = 'block';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
